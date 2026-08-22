@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Highway Racer: Ultimate</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <!-- BACKGROUND EFFECTS -->
+
+        <div class="sky-glow"></div>
+
+        <div class="side-light left-light"></div>
+        <div class="side-light right-light"></div>
+
+
+        <!-- =========================
+             GAME AREA
+        ========================== -->
+
+        <main id="gameArea">
+
+            <!-- Road lines -->
+
+            <div class="road-line"></div>
+            <div class="road-line"></div>
+            <div class="road-line"></div>
+            <div class="road-line"></div>
+            <div class="road-line"></div>
+            <div class="road-line"></div>
+
+            <!-- Side scenery -->
+
+            <div id="leftScenery" class="scenery"></div>
+            <div id="rightScenery" class="scenery"></div>
+
+            <!-- Player -->
+
+            <div
+                id="playerCar"
+                class="car player-car"
+            >
+                🚗
+            </div>
+
+            <!-- Effects -->
+
+            <div
+                id="flashEffect"
+                class="flash-effect"
+            ></div>
+
+            <div
+                id="speedLines"
+                class="speed-lines"
+            ></div>
+
+        </main>
+
+
+        <!-- =========================
+             HUD
+        ========================== -->
+
+        <div class="dashboard">
+
+            <div class="stat-box">
+
+                <span>SCORE</span>
+
+                <strong id="score">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat-box combo-box">
+
+                <span>COMBO</span>
+
+                <strong id="combo">
+                    x1
+                </strong>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <span>BEST</span>
+
+                <strong id="bestScore">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- SPEED METER -->
+
+        <div class="speed-panel">
+
+            <div class="speed-label">
+
+                SPEED
+
+                <strong id="speed">
+                    1
+                </strong>
+
+            </div>
+
+            <div class="speed-bar">
+
+                <div
+                    id="speedFill"
+                    class="speed-fill"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NITRO -->
+
+        <div class="nitro-panel">
+
+            <div class="nitro-header">
+
+                <span>NITRO</span>
+
+                <span id="nitroStatus">
+                    READY
+                </span>
+
+            </div>
+
+            <div class="nitro-bar">
+
+                <div
+                    id="nitroFill"
+                    class="nitro-fill"
+                ></div>
+
+            </div>
+
+            <small>
+                SPACE / N
+            </small>
+
+        </div>
+
+
+        <!-- PAUSE -->
+
+        <button
+            id="pauseButton"
+            class="pause-button hidden"
+            type="button"
+        >
+            II
+        </button>
+
+
+        <!-- =========================
+             START SCREEN
+        ========================== -->
+
+        <section
+            id="startScreen"
+            class="overlay"
+        >
+
+            <div class="logo-badge">
+                ULTIMATE EDITION
+            </div>
+
+            <h1>
+                HIGHWAY
+                <span>RACER</span>
+            </h1>
+
+            <p class="subtitle">
+                Survive the traffic.
+                Build your combo.
+                Dominate the highway.
+            </p>
+
+
+            <div class="feature-grid">
+
+                <div>
+                    <span>← →</span>
+                    <small>STEER</small>
+                </div>
+
+                <div>
+                    <span>SPACE</span>
+                    <small>NITRO</small>
+                </div>
+
+                <div>
+                    <span>P</span>
+                    <small>PAUSE</small>
+                </div>
+
+            </div>
+
+
+            <button
+                id="startButton"
+                class="main-button"
+                type="button"
+            >
+                START ENGINE
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             COUNTDOWN
+        ========================== -->
+
+        <section
+            id="countdownScreen"
+            class="countdown-screen hidden"
+        >
+
+            <div id="countdownNumber">
+                3
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PAUSE SCREEN
+        ========================== -->
+
+        <section
+            id="pauseScreen"
+            class="overlay hidden"
+        >
+
+            <div class="pause-icon">
+                II
+            </div>
+
+            <h1>
+                PAUSED
+            </h1>
+
+            <p class="subtitle">
+                Your race is waiting.
+            </p>
+
+            <button
+                id="resumeButton"
+                class="main-button"
+                type="button"
+            >
+                RESUME RACE
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             GAME OVER
+        ========================== -->
+
+        <section
+            id="gameOverScreen"
+            class="overlay game-over hidden"
+        >
+
+            <div class="crash-icon">
+                💥
+            </div>
+
+            <h1 class="game-over-title">
+                CRASHED
+            </h1>
+
+            <p class="subtitle">
+                The highway wins this round.
+            </p>
+
+
+            <div class="results">
+
+                <div>
+
+                    <span>FINAL SCORE</span>
+
+                    <strong
+                        id="finalScore"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>BEST</span>
+
+                    <strong
+                        id="finalBest"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <p
+                id="newBestMessage"
+                class="new-best hidden"
+            >
+                ★ NEW PERSONAL BEST ★
+            </p>
+
+
+            <button
+                id="restartButton"
+                class="main-button"
+                type="button"
+            >
+                RACE AGAIN
+            </button>
+
+        </section>
+
+
+        <!-- MOBILE CONTROLS -->
+
+        <div
+            id="mobileControls"
+            class="mobile-controls hidden"
+        >
+
+            <button
+                id="leftButton"
+                type="button"
+            >
+                ←
+            </button>
+
+            <button
+                id="nitroButton"
+                type="button"
+            >
+                ⚡
+            </button>
+
+            <button
+                id="rightButton"
+                type="button"
+            >
+                →
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
